@@ -90,6 +90,8 @@ Options of `new` and `quick`:
 | `--name <n>`, `--gm-name <g>` | name for everyone, name for the GM only |
 | `--role npc\|unique\|mob` | ring colour; default `npc` for named tokens, `mob` otherwise |
 | `--image <file>\|clipboard` | picture; otherwise the mirror's artwork, otherwise its ready-made token |
+| `--no-statblock` | token without statblock (no character sheet in MapTool); `--from` is then optional and only gives picture and size, `--tiddler` needs no `creature` field |
+| `--size T\|S\|M\|L\|H\|G` | size of a token without statblock; default: the basis' size, otherwise M |
 | `--force` | overwrite an existing working folder |
 
 With a name, the statblock is renamed: title, legendary texts, and "the medusa" → "Philia" in the
@@ -126,6 +128,8 @@ Everything is written below `output/`, which is not versioned.
   estimated challenge rating with the statblock's.
 - `size` (`T`, `S`, `M`, `L`, `H`, `G`) is only needed without a statblock. Otherwise the size
   comes from `statblock.json`.
+- A token without statblock has no `statblock.json`, no `images.statblock` and no `basedOn`.
+  It is packed without a character sheet.
 
 `statblock.json` is a monster in the mirror's JSON format, edited freely. `render` writes
 `sheet.json`, which holds the spells and lair texts for the GM notes.

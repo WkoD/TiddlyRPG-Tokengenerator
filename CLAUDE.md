@@ -42,7 +42,7 @@ mirror's data and code, everything keeps the names the mirror uses.
   `assets/<md5>.<ext>`.
 - **Asset IDs:** an asset ID is the MD5 of the image file.
 - **Where the images go:** `imageAssetMap` holds the token image, `portraitImage` the portrait and
-  `charsheetImage` the statblock.
+  `charsheetImage` the statblock. A token without statblock leaves `charsheetImage` out entirely.
 - **Size:** set through `sizeMap` with the fixed footprint GUIDs in `SQUARE_FOOTPRINTS`, taken from
   `net/rptools/maptool/model/squareGridFootprints.xml` in `MapTool.jar`.
 - **Embedded data:** `tokengen/token.json` is the generator's own entry. MapTool ignores it, and it

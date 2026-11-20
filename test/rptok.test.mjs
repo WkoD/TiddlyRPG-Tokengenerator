@@ -79,6 +79,22 @@ test("GM notes are HTML by default, the type is written and read back", () => {
 	assert.match(strFromU8(unzipSync(packRptok(sample()))["properties.xml"]), /1\.18\.7/);
 });
 
+test("the statblock is optional: without it the token has no character sheet", () => {
+	const {token, portrait} = sample().images;
+	const data = packRptok(sample({images: {token, portrait}}));
+	const files = unzipSync(data);
+	const xml = strFromU8(files["content.xml"]);
+	assert.ok(!xml.includes("<charsheetImage>"), "no character sheet");
+	assert.ok(!/\{\{/.test(xml), "no placeholder left");
+	assert.match(xml, /<isFlippedIso>false<\/isFlippedIso>\n  <portraitImage>/);
+	assert.equal(Object.keys(files).filter(f => f.startsWith("assets/")).length, 4);
+	const t = readRptok(data);
+	assert.equal(t.images.statblock, null);
+	assert.equal(strFromU8(t.images.portrait.data), "portrait");
+	assert.match(strFromU8(unzipSync(packRptok(sample()))["content.xml"]), /  <charsheetImage>\n    <id>\w+<\/id>\n  <\/charsheetImage>\n  <portraitImage>/);
+	assert.throws(() => packRptok(sample({images: {token}})), /Missing portrait image/);
+});
+
 test("each token gets new GUIDs", () => {
 	const guid = data => strFromU8(unzipSync(data)["content.xml"]).match(/<baGUID>([^<]+)<\/baGUID>/)[1];
 	assert.notEqual(guid(packRptok(sample())), guid(packRptok(sample())));

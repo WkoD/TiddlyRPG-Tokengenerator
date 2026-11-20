@@ -20,6 +20,9 @@ Create
   new [<slug>] --from <monster> [--source s] [--tiddler t] [--edition e | --campaign c]
       [--name n] [--gm-name g] [--role r] [--image file|clipboard] [--force]
                     Create output/<slug>/ from the mirror (and a wiki tiddler)
+  new [<slug>] --no-statblock [--from <monster>] [--tiddler t] [--size T|S|M|L|H|G] [...]
+                    Token without statblock: picture and name from --tiddler or --image/--name,
+                    a basis (--from) only gives picture and size
   quick <monster> [same options as new]
                     new + build in one go; uses the mirror's ready-made token if there is one
 
@@ -73,11 +76,14 @@ const createOptions = (v, from) => ({
 	role: v.role,
 	image: v.image,
 	force: v.force,
+	noStatblock: v["no-statblock"],
+	size: v.size,
 });
 
 const printCreated = r => {
 	console.log(`Created ${r.dir}`);
-	console.log(`Basis: ${r.base.name} (${r.base.source}, ${r.token.edition}), CR ${r.base.cr ?? "?"}`);
+	if (r.base) console.log(`Basis: ${r.base.name} (${r.base.source}, ${r.token.edition}), CR ${r.base.cr ?? "?"}`);
+	if (!r.token.basedOn) console.log(`No statblock, size ${r.token.size}`);
 	console.log(`Name: ${r.token.name}${r.token.gmName ? `, GM name: ${r.token.gmName}` : ""}, role ${r.token.role}`);
 	console.log(`Image: ${r.imageSource}`);
 	if (r.replaced) console.log(`Renamed in the text: ${r.replaced.count ? r.replaced.phrases.join(", ") : "nothing found, check the text"}`);
@@ -224,6 +230,8 @@ async function main () {
 			"attack": {type: "string"},
 			"dc": {type: "string"},
 			"expected": {type: "string"},
+			"size": {type: "string"},
+			"no-statblock": {type: "boolean", default: false},
 			"force": {type: "boolean", default: false},
 			"no-open": {type: "boolean", default: false},
 			"help": {type: "boolean", short: "h", default: false},

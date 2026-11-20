@@ -60,10 +60,7 @@
   <isFlippedX>false</isFlippedX>
   <isFlippedY>false</isFlippedY>
   <isFlippedIso>false</isFlippedIso>
-  <charsheetImage>
-    <id>{{STATBLOCK_IMAGE}}</id>
-  </charsheetImage>
-  <portraitImage>
+{{CHARSHEET_IMAGE}}  <portraitImage>
     <id>{{PORTRAIT_IMAGE}}</id>
   </portraitImage>
   <uniqueLightSources class="linked-hash-map"/>

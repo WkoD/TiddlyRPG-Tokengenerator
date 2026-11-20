@@ -15,7 +15,9 @@ Before you touch anything, settle these:
 - **Campaign.** It decides the edition and which wiki to search (`campaigns` in
   `config.local.json`). If the user names none, use the default edition and no wiki.
 - **Basis.** A monster from the mirror, a wiki tiddler (`--tiddler`, its `creature` field is the basis), or
-  both.
+  both. **Without statblock** (no fight, only a figure on the map): `--no-statblock`; picture and
+  name from `--tiddler` or `--image`/`--name`, a `--from` then only gives picture and size, and
+  `--size` sets the size.
 - **Names.** `name` is what the players see. `gmName` is only for figures the players do not know
   yet ("Unknown man" / "Alvin"). A known NPC gets only `name`.
 - **Role.** `npc` (also named enemies), `unique` (leader, spider queen), `mob` (spiderling,
