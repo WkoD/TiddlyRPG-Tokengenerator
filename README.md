@@ -76,6 +76,7 @@ node bin/tokengen.mjs cr <slug> --dpr <n>    # estimate the challenge rating
 node bin/tokengen.mjs render <slug>          # token.png, statblock.png, GM notes
 node bin/tokengen.mjs pack <slug>            # output/<slug>/ -> output/<slug>/<name>.rptok
 node bin/tokengen.mjs open <file.rptok>      # .rptok -> output/<slug>/ for editing
+node bin/tokengen.mjs statblock <slug> --from <monster>  # give a token a statblock (picture and names stay)
 node bin/tokengen.mjs rebuild <file|folder>  # rebuild in place (folders with subfolders), keeps .rptok.bak
 ```
 

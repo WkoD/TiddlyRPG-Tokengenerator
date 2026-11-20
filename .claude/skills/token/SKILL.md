@@ -127,9 +127,17 @@ node bin/tokengen.mjs open <file.rptok> [--slug s]     # into output/<slug>/
 node bin/tokengen.mjs build <slug>
 ```
 
-The new `.rptok` lands in `output/<slug>/`; the user moves it back. A token without embedded
-generator data ("reconstructed from content.xml") has no `statblock.json`. Create the statblock
-again from the `Based on:` line with `new … --force` into the same slug, and keep the images.
+The new `.rptok` lands in `output/<slug>/`; the user moves it back.
+
+**A token without statblock** (made with `--no-statblock`, or a foreign token "reconstructed from
+content.xml") gets one with `statblock`. Picture, crop, names and role stay; the statblock is
+renamed to the token's GM name or name. For a reconstructed token, take the basis from its
+`Based on:` line if it has one.
+
+```sh
+node bin/tokengen.mjs statblock <slug> --from "<monster>" [--source S]   # --force replaces one
+node bin/tokengen.mjs build <slug>
+```
 
 ## Rebuilding many tokens
 

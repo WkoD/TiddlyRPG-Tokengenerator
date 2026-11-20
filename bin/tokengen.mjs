@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {parseArgs} from "node:util";
 import {searchMonsters} from "../lib/bestiary.mjs";
-import {buildWork, checkWork, createToken, editionFor, quickToken, rebuildFile, rebuildFolder, renderWork} from "../lib/build.mjs";
+import {addStatblock, buildWork, checkWork, createToken, editionFor, quickToken, rebuildFile, rebuildFolder, renderWork} from "../lib/build.mjs";
 import {cropInteractive} from "../lib/crop.mjs";
 import {crTarget, estimateCr} from "../lib/cr.mjs";
 import {closeBrowser} from "../lib/image.mjs";
@@ -27,6 +27,9 @@ Create
                     new + build in one go; uses the mirror's ready-made token if there is one
 
 Edit and build
+  statblock <slug> --from <monster> [--source s] [--force]
+                    Give a token a statblock from the mirror (picture, crop and names stay);
+                    --force replaces an existing one
   crop <slug> [--no-open]
                     Choose the crop in the browser; saving renders token.png
   check <slug>      Check statblock numbers (attacks, DCs, hit points, damage; CR when known)
@@ -118,6 +121,15 @@ const commands = {
 		printCreated(r);
 		printWarnings(r.warnings);
 		printBuilt(r);
+	},
+
+	async statblock ([slug], v) {
+		need(slug, "statblock needs a slug");
+		const r = await addStatblock(workDirOf(slug), {from: need(v.from, "statblock needs --from <monster>"), source: v.source, force: v.force});
+		console.log(`Basis: ${r.base.name} (${r.base.source}, ${r.token.edition}), CR ${r.base.cr ?? "?"}`);
+		if (r.replaced) console.log(`Renamed in the text: ${r.replaced.count ? r.replaced.phrases.join(", ") : "nothing found, check the text"}`);
+		printWarnings(r.warnings);
+		console.log(`Next: build ${slug}`);
 	},
 
 	async crop ([slug], v) {
